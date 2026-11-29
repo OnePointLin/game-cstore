@@ -41,6 +41,29 @@
   .icon{width:38px;justify-content:center;padding:0;}
   .pz{display:flex;gap:4px;}
   .pz:before,.pz:after{content:"";width:5px;height:14px;background:var(--ink);border-radius:2px;}
+  #statbar{display:flex;gap:5px;flex-shrink:0;align-items:center;}
+  #statbar .chip{height:30px;}
+  .pos.kp{gap:5px;padding-top:5px;padding-bottom:6px;}
+  .pos.kp .pos-tabs button{height:28px;}
+  .pos.kp .pos-screen{padding:4px 8px;gap:2px;}
+  .pos.kp .hint{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pos.kp .amt b{font-size:21px;line-height:1.15;}
+  .pos.kp .pos-keys{gap:5px;}
+  .pos.kp .pk{min-height:24px !important;font-size:16px;}
+  #statbar .clock{font-size:15px;gap:6px;} #statbar .clock b{font-size:17px;letter-spacing:1px;}
+  #statbar .clock.ot{background:#ffe3df;border-color:#f0a49a;}
+  #statbar .fat{flex:1;gap:7px;}
+  .fbar2{flex:1;height:12px;background:#f1e2cf;border-radius:999px;overflow:hidden;}
+  .fbar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9ad7f0,#6fa8dc);border-radius:999px;transition:width .2s;}
+  .fbar2 i.mid{background:linear-gradient(90deg,#ffd27a,#f3b23e);} .fbar2 i.high{background:linear-gradient(90deg,#ff9a8a,#e86a5c);}
+  #statbar .fat.warn{background:#ffe3df;border-color:#f0a49a;animation:blink .7s infinite;}
+  #statbar .fat em{font-style:normal;font-size:12px;color:var(--soft);min-width:2.2em;text-align:right;}
+  #queue .q .qbar{position:absolute;left:22%;right:22%;bottom:10px;height:6px;}
+  #queue .qmore{position:absolute;right:2px;bottom:46%;z-index:2;background:var(--orange);color:#fff;font-size:11px;border-radius:8px;padding:1px 6px;border:2px solid #fff;}
+  #v-toilet{background:#e9f3f6;align-items:center;justify-content:center;gap:10px;padding:12px;text-align:center;}
+  #v-toilet svg.wc{width:62%;max-width:220px;height:auto;}
+  .wc-t{font-size:18px;} .wc-s{font-size:13px;color:var(--soft);}
+  #v-toilet .fbar2{width:80%;flex:none;height:16px;}
   #subhud{display:flex;gap:5px;flex-shrink:0;flex-wrap:wrap;}
   #subhud:empty{display:none;}
   .hold{height:30px;font-size:13px;background:#fff1df;border-color:#f5c9a0;box-shadow:0 2px 0 #f0cfa8;}
@@ -58,7 +81,7 @@
   @keyframes inL{from{transform:translateX(-40px);opacity:.2;}to{transform:none;opacity:1;}}
 
   /* 下方導覽 */
-  #nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;flex-shrink:0;}
+  #nav{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;flex-shrink:0;}
   .navbtn{height:56px;font-size:12px !important;background:var(--card);border:2.5px solid var(--line);border-radius:16px;box-shadow:0 3px 0 #f0d9bd;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;position:relative;}
   .navbtn svg{width:26px;height:26px;}
@@ -80,7 +103,7 @@
   #flash.on{box-shadow:inset 0 0 0 14px rgba(232,106,92,.8);transition:none;}
 
   /* 櫃台 */
-  .cust-area{position:relative;flex:0 0 35%;min-height:150px;overflow:hidden;background:#fdf1de;}
+  .cust-area{position:relative;flex:0 0 33%;min-height:150px;overflow:hidden;background:#fdf1de;}
   .deco{position:absolute;inset:0;width:100%;height:100%;}
   #custBox{position:absolute;bottom:-4px;right:4%;width:44%;max-width:210px;height:86%;transition:transform .6s ease,opacity .6s;z-index:2;}
   #custBox svg{width:100%;height:100%;display:block;}
@@ -145,6 +168,37 @@
   .cert .sign{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px;font-size:13px;color:var(--soft);}
   .seal{width:64px;height:64px;border-radius:10px;border:3px solid #e0483a;color:#e0483a;display:flex;align-items:center;justify-content:center;
     font-size:15px;line-height:1.15;transform:rotate(-8deg);text-align:center;}
+
+  /* 吵架 */
+  #fightZone{position:absolute;inset:0;z-index:4;display:none;pointer-events:none;}
+  #fightZone.on{display:block;}
+  #fightZone .fz-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 35% 100%,rgba(255,120,90,.28),rgba(255,120,90,0) 70%);}
+  .fighter{position:absolute;bottom:-4px;width:27%;height:70%;pointer-events:auto;touch-action:none;transition:left .9s ease;}
+  .fighter .fs{position:absolute;inset:0;}
+  .fighter .fs svg{width:100%;height:100%;display:block;}
+  .fighter.b .fs{transform:scaleX(-1);}
+  .fighter.mad .fs{animation:fshake .35s ease-in-out infinite;}
+  .fighter.b.mad .fs{animation:fshakeB .35s ease-in-out infinite;}
+  @keyframes fshake{0%,100%{transform:translateX(0) rotate(0);}50%{transform:translateX(5px) rotate(3deg);}}
+  @keyframes fshakeB{0%,100%{transform:scaleX(-1) translateX(0) rotate(0);}50%{transform:scaleX(-1) translateX(5px) rotate(3deg);}}
+  .fighter .ffl{position:absolute;left:50%;top:-22%;width:40%;transform-origin:50% 100%;transform:translateX(-50%);pointer-events:none;}
+  .fighter .ffl svg{width:100%;display:block;animation:flick .25s ease-in-out infinite alternate;}
+  @keyframes flick{from{transform:scaleY(1);}to{transform:scaleY(1.12);}}
+  .fighter .fbar{position:absolute;left:12%;right:12%;bottom:5%;height:10px;z-index:2;border-radius:999px;background:#f1e2da;border:2px solid #fff;overflow:hidden;}
+  .fighter .fbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb36b,#e86a5c);}
+  .fighter .fsay{position:absolute;left:50%;top:-4%;transform:translateX(-50%);background:#fff;border:2.5px solid #f0b8ae;border-radius:12px;padding:2px 7px;font-size:12px;white-space:nowrap;z-index:2;}
+  .fighter.calm .fsay{border-color:#bfe6cf;}
+  .fighter.calm .ffl,.fighter.calm .fbar{display:none;}
+  .puff{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 6px rgba(200,220,235,.9);pointer-events:none;
+    transition:left .32s linear,top .32s linear,transform .5s ease-out,opacity .5s ease-out;}
+  #extHeld{position:absolute;right:2px;bottom:-6px;width:58px;height:82px;z-index:5;pointer-events:none;display:none;}
+  #extHeld.on{display:block;} #extHeld.spray{transform:translate(-2px,2px) rotate(-5deg);}
+  #extSpot{position:absolute;left:4px;top:0;width:42px;height:84px;z-index:5;padding:0;display:flex;align-items:flex-end;justify-content:center;border-radius:10px;}
+  #extSpot svg{width:40px;height:52px;display:block;}
+  #extSpot span{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:10.5px;background:#e8483c;color:#fff;border-radius:6px;padding:0 4px;white-space:nowrap;border:1.5px solid #fff;}
+  #extSpot.empty svg{opacity:.18;} #extSpot.empty span{background:#c9b59c;}
+  #extSpot.need{animation:tapme 1.1s infinite;} #extSpot.need:after{content:"";position:absolute;inset:-2px;border-radius:10px;border:2.5px dashed #e8483c;animation:blink .6s infinite;}
+  .counter-top{padding-left:52px !important;}
   @keyframes idle{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}
   #bubble{position:absolute;left:8px;top:52px;width:50%;z-index:3;background:#fff;border:2.5px solid var(--line);border-radius:16px;
     padding:8px 10px 9px;font-size:14px;line-height:1.5;box-shadow:0 3px 0 #f0d9bd;}
@@ -191,6 +245,10 @@
   .coin{display:inline-flex;width:27px;height:27px;border-radius:50%;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;
     background:#f3cf6a;color:#7a5a12;border:2.5px solid #e0b443;}
   .c1{background:#e3a978;border-color:#c98b54;color:#6b3f1c;} .c5,.c10{background:#dfe4e8;border-color:#b9c2c9;color:#4f5a63;}
+  .receipt{width:52px;height:84px;background:#fff;border-radius:3px 3px 0 0;padding:5px 4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9.5px;color:#5b4636;
+    box-shadow:0 2px 4px rgba(0,0,0,.12);clip-path:polygon(0 0,100% 0,100% 94%,90% 100%,80% 94%,70% 100%,60% 94%,50% 100%,40% 94%,30% 100%,20% 94%,10% 100%,0 94%);}
+  .receipt b{font-weight:normal;font-size:10.5px;white-space:nowrap;} .receipt .bc{width:40px;height:12px;border:none;margin:1px 0;}
+  .receipt i{display:block;width:18px;height:18px;background:repeating-conic-gradient(#3d3029 0 25%,#fff 0 50%) 0 0/6px 6px;}
   .card-obj{width:76px;height:48px;border-radius:8px;background:linear-gradient(135deg,#7fb3e3,#4f86bd);position:relative;}
   .card-obj:before{content:"";position:absolute;left:9px;top:12px;width:16px;height:12px;border-radius:3px;background:#ffd25a;}
   .card-obj:after{content:"";position:absolute;left:9px;bottom:9px;width:50px;height:4px;border-radius:2px;background:rgba(255,255,255,.7);}
@@ -428,6 +486,34 @@
   .result-grid div span{color:var(--soft);}
   .reason{color:var(--soft);margin-top:4px;font-size:14px;}
   .keys{font-size:12px;color:var(--soft);margin-top:8px;}
+  /* 桌面縮小 */
+  .cust-area{flex-basis:33% !important;}
+  .counter-top{flex-basis:76px !important;}
+  .ct-inner{gap:6px;}
+  .item{width:44px;height:62px !important;} .item svg{width:32px !important;height:40px !important;} .item .bc{width:28px;height:9px;}
+  .phone{width:38px;height:60px !important;padding:5px 3px;}
+  .receipt{width:46px;height:64px;font-size:8.5px;gap:1px;padding-top:3px;} .receipt b{font-size:9px;} .receipt i{width:14px;height:14px;}
+  .billmini{width:54px;height:62px;border-top-width:9px;gap:1px;}
+  .idcard{width:132px;height:64px;padding:4px 5px;} .idcard .ph{width:38px;} .idcard .tx b{font-size:14px;}
+  .card-obj{width:66px;height:42px;}
+  .cupobj svg{height:50px !important;}
+  .note-m{width:40px;height:22px;font-size:12px;} .coin{width:24px;height:24px;}
+  #extSpot{height:62px;} #extSpot svg{height:40px;}
+  @media (max-height:720px){ .cust-area{flex-basis:31% !important;} }
+  #wallClock{position:absolute;left:8px;top:4px;z-index:1;display:flex;align-items:center;gap:4px;pointer-events:none;}
+  #wallClock svg{width:44px;height:44px;filter:drop-shadow(0 2px 0 rgba(160,110,90,.25));}
+  #wallClock span{font-size:13px;background:rgba(255,253,246,.9);border-radius:8px;padding:1px 6px;letter-spacing:1px;}
+  #wallClock.ot span{background:#e86a5c;color:#fff;}
+  #fatGauge{position:absolute;right:4px;top:2px;z-index:4;width:84px;display:flex;flex-direction:column;align-items:center;pointer-events:none;}
+  #fatGauge svg{width:84px;height:47px;display:block;}
+  #fatGauge span{font-size:11px;margin-top:-3px;background:rgba(255,253,246,.92);border-radius:7px;padding:0 6px;}
+  #fatGauge span b{font-weight:normal;font-size:13px;}
+  #fatGauge #fatNeedle{transition:transform .25s;}
+  #fatGauge.warn span{background:#e86a5c;color:#fff;animation:blink .6s infinite;}
+  .counter-top{flex-basis:90px !important;padding-top:12px !important;align-items:flex-end !important;padding-bottom:4px !important;}
+  @media (max-height:720px){ .counter-top{flex-basis:84px !important;} }
+  .lnwrap{flex:1 1 auto;min-height:14px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;}
+  .lnwrap + .tot{margin-top:2px;}
 </style>
 </head>
 <body>
@@ -464,20 +550,26 @@
           <rect x="184" y="13" width="108" height="24" rx="12" fill="#c98b8b" stroke="#f3d3c8" stroke-width="2"/>
           <text x="238" y="29" font-size="13" fill="#fff" text-anchor="middle">玫瑰金超商</text>
         </svg>
+        <div id="wallClock"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fffdf6" stroke="#c98b8b" stroke-width="4"/><line x1="30" y1="6" x2="30" y2="10" stroke="#8a6a5a" stroke-width="2.2" stroke-linecap="round" transform="rotate(0 30 30)"/><line x1="30" y1="6" x2="30" y2="8.5" stroke="#8a6a5a" stroke-width="1.4" stroke-linecap="round" transform="rotate(30 30 30)"/><line x1="30" y1="6" x2="30" y2="8.5" stroke="#8a6a5a" stroke-width="1.4" stroke-linecap="round" transform="rotate(60 30 30)"/><line x1="30" y1="6" x2="30" y2="10" stroke="#8a6a5a" stroke-width="2.2" stroke-linecap="round" transform="rotate(90 30 30)"/><line x1="30" y1="6" x2="30" y2="8.5" stroke="#8a6a5a" stroke-width="1.4" stroke-linecap="round" transform="rotate(120 30 30)"/><line x1="30" y1="6" x2="30" y2="8.5" stroke="#8a6a5a" stroke-width="1.4" stroke-linecap="round" transform="rotate(150 30 30)"/><line x1="30" y1="6" x2="30" y2="10" stroke="#8a6a5a" stroke-width="2.2" stroke-linecap="round" transform="rotate(180 30 30)"/><line x1="30" y1="6" x2="30" y2="8.5" stroke="#8a6a5a" stroke-width="1.4" stroke-linecap="round" transform="rotate(210 30 30)"/><line x1="30" y1="6" x2="30" y2="8.5" stroke="#8a6a5a" stroke-width="1.4" stroke-linecap="round" transform="rotate(240 30 30)"/><line x1="30" y1="6" x2="30" y2="10" stroke="#8a6a5a" stroke-width="2.2" stroke-linecap="round" transform="rotate(270 30 30)"/><line x1="30" y1="6" x2="30" y2="8.5" stroke="#8a6a5a" stroke-width="1.4" stroke-linecap="round" transform="rotate(300 30 30)"/><line x1="30" y1="6" x2="30" y2="8.5" stroke="#8a6a5a" stroke-width="1.4" stroke-linecap="round" transform="rotate(330 30 30)"/><line id="hHand" x1="30" y1="30" x2="30" y2="17" stroke="#5b4636" stroke-width="3.4" stroke-linecap="round"/><line id="mHand" x1="30" y1="30" x2="30" y2="10" stroke="#5b4636" stroke-width="2.2" stroke-linecap="round"/><circle cx="30" cy="30" r="2.6" fill="#e86a5c"/></svg><span id="clock">08:00</span></div>
+        <div id="fatGauge"><svg viewBox="0 0 100 56"><path d="M8 50 A42 42 0 0 1 92 50" fill="#fffdf6" stroke="#fffdf6" stroke-width="10"/><path d="M12.0 50.0 A38 38 0 0 1 44.1 12.5" stroke="#8fd3b0" stroke-width="11" fill="none"/><path d="M44.1 12.5 A38 38 0 0 1 74.2 20.7" stroke="#ffd25a" stroke-width="11" fill="none"/><path d="M74.2 20.7 A38 38 0 0 1 88.0 50.0" stroke="#ff8a7a" stroke-width="11" fill="none"/><g id="fatNeedle" transform="rotate(-90 50 50)"><path d="M48 50 L50 20 L52 50Z" fill="#5b4636"/></g><circle cx="50" cy="50" r="4.5" fill="#5b4636"/></svg><span>疲勞 <b id="fatNum">0</b></span></div>
         <div id="queue"></div>
         <div id="waitArea"></div>
         <div id="custBox"></div>
+        <div id="fightZone"></div>
+        <div id="extHeld"><svg viewBox="0 0 132 170"><path d="M70 34 Q40 30 30 6" stroke="#3d3a46" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="20" y="0" width="20" height="14" rx="4" fill="#3d3a46" transform="rotate(-28 30 7)"/><rect x="56" y="22" width="34" height="18" rx="6" fill="#5b5a6a"/><rect x="48" y="36" width="58" height="134" rx="26" fill="#e8483c"/><rect x="56" y="44" width="14" height="104" rx="7" fill="#ff8a7e" opacity=".7"/><rect x="54" y="82" width="46" height="30" rx="6" fill="#fffdfb"/></svg></div>
         <div id="bubble" class="hidden"><div id="bubTxt"></div><div class="bar"><i id="patBar"></i></div></div>
         <button id="giveBtn" class="give hidden" data-act="give">交給客人</button>
       </div>
       <div class="counter-top" id="counterTop"></div>
       <div id="waitBtns"></div>
+      <button id="extSpot" data-act="ext"><svg viewBox="0 0 132 170"><path d="M70 34 Q40 30 30 6" stroke="#3d3a46" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="20" y="0" width="20" height="14" rx="4" fill="#3d3a46" transform="rotate(-28 30 7)"/><rect x="56" y="22" width="34" height="18" rx="6" fill="#5b5a6a"/><rect x="48" y="36" width="58" height="134" rx="26" fill="#e8483c"/><rect x="56" y="44" width="14" height="104" rx="7" fill="#ff8a7e" opacity=".7"/><rect x="54" y="82" width="46" height="30" rx="6" fill="#fffdfb"/></svg><span>滅火器</span></button>
       <div class="pos" id="pos"></div>
       <div id="billSheet"></div>
     </section>
     <section class="view" id="v-coffee"></section>
     <section class="view" id="v-micro"></section>
     <section class="view" id="v-ware"></section>
+    <section class="view" id="v-toilet"></section>
     <div id="flash"></div>
     <div id="toast"></div>
   </main>
@@ -487,6 +579,7 @@
     <button class="navbtn" data-act="go" data-v="coffee"><svg viewBox="0 0 26 26" fill="none" stroke="#5b4636" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12l-1.5 13h-9z"/><path d="M5 6h14v3H5z"/><path d="M10 2.5q1 1.5 0 3M14 2.5q1 1.5 0 3"/></svg><span>咖啡機</span><i class="badge" id="bCoffee"></i></button>
     <button class="navbtn" data-act="go" data-v="micro"><svg viewBox="0 0 26 26" fill="none" stroke="#5b4636" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="22" height="16" rx="2.5"/><rect x="5" y="8" width="11" height="10" rx="1.5"/><path d="M20 9v1M20 13v1M20 17v1"/></svg><span>微波爐</span><i class="badge" id="bMicro"></i></button>
     <button class="navbtn" data-act="go" data-v="ware"><svg viewBox="0 0 26 26" fill="none" stroke="#5b4636" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l10-5 10 5v13H3z"/><rect x="8" y="14" width="10" height="8"/><path d="M8 18h10"/></svg><span>倉庫</span><i class="badge" id="bWare"></i></button>
+    <button class="navbtn" data-act="go" data-v="toilet"><svg viewBox="0 0 26 26" fill="none" stroke="#5b4636" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7H6z"/><path d="M4 10h17q0 6-6 7v5H9v-5q-5-1-5-7z"/></svg><span>廁所</span><i class="badge" id="bToilet"></i></button>
   </nav>
 </div>
 <div id="overlay"></div>
@@ -558,6 +651,12 @@ function buildList(cfg){
     for(const t of types){ r-=W[t]+(cfg.boost[t]||0); if(r<=0){ list.push(t); break; } }
   }
   return [list[0]].concat(shuffle(list.slice(1)));
+}
+function pickType(cfg){
+  const W={ checkout:4, coffee:3, bill:2, pickup:2, cod:2 };
+  const tot=cfg.types.reduce((a,t)=>a+W[t]+(cfg.boost[t]||0),0); let r=Math.random()*tot;
+  for(const t of cfg.types){ r-=W[t]+(cfg.boost[t]||0); if(r<=0) return t; }
+  return 'checkout';
 }
 const TYPE_NAME = { checkout:'結帳', coffee:'咖啡', bill:'代繳帳單', pickup:'取包裹', cod:'貨到付款' };
 
@@ -701,17 +800,17 @@ function persist(){ try{ localStorage.setItem('cvs_save_v1', JSON.stringify(save
 
 function newGame(day){
   const cfg = DAYS[day-1];
-  const list = buildList(cfg);
   const stock = {}, emptyT = {}, emptyHit = {};
   PRODUCTS.forEach(p=>{ stock[p.id] = 3+Math.floor(Math.random()*3); emptyT[p.id]=0; emptyHit[p.id]=false; });
   shuffle(PRODUCTS).slice(0,2).forEach(p=>stock[p.id]=2);
   const codes = new Set(), pkgs = [];
   while(codes.size<15) codes.add(pick(['A','B','C'])+'-'+String(1+Math.floor(Math.random()*39)).padStart(2,'0'));
   [...codes].forEach(code=>pkgs.push({ code, color:pick(['#e2b98a','#d4a373','#f0c987','#c9a27e','#e8b4a0','#b8d4e3']), size:pick(['s','m','l']), taken:false, held:false, reserved:false }));
-  G = { day, cfg, list, looks:list.map(newLook), hearts:3, custIdx:0, done:0, served:0, left:0, mistakes:0, revenue:0, score:0, cust:null, spawnT:1.5,
+  const dayLen = 150+day*5, gap = Math.max(10, 20-day*0.35);
+  G = { day, cfg, list:[], looks:[], dayLen, gap, nextArr:0.8, time:0, queue:[], fatigue:0, fatWarn:0, restLock:false, fightAt:makeFightPlan(day,dayLen), ext:false, calmed:0, hearts:3, custIdx:0, done:0, served:0, left:0, mistakes:0, revenue:0, score:0, cust:null, spawnT:0.5,
         stock, emptyT, emptyHit, drainT:rand(cfg.drain[0],cfg.drain[1]), pkgs, cartOrder:shuffle(PRODUCTS.map(p=>p.id)), note:null, ending:false, waiters:[], orderSeq:0, mw:{ job:null, power:'強', secs:0, remain:0, state:'idle' } };
   hand=null; brew=null; selBox=null; stampTool=false; posMode='sale'; keyBuf='';
-  view='counter';
+  view='counter'; fight=null; sprayStop(); renderFight();
   renderAll();
 }
 
@@ -730,6 +829,7 @@ function mistake(text){
   updateHud();
   if(G.hearts<=0) setTimeout(()=>{ if(state==='play') endGame(false,'店長評價歸零了，今天先下班吧'); },900);
 }
+function charge(amt,why){ G.revenue-=amt; G.waste=(G.waste||0)+amt; updateHud(); if(why) toast(why+'，損耗扣 '+amt+' 元','bad'); }
 function annoy(c,amt,text){ c.pat-=amt; say(text); sfx.nope(); }
 function total(c){ return c.lines.reduce((a,l)=>a+l.price,0); }
 function coffeeName(o){ return o.size+o.temp+FL[o.flavor].name; }
@@ -782,11 +882,17 @@ function setStock(pid,v){
 }
 
 /* ---------------- 客人 ---------------- */
+function arriveCustomer(){
+  const i=G.custIdx++, base=G.cfg.pat+15;
+  G.list.push(i===0 ? G.cfg.first : pickType(G.cfg)); G.looks.push(newLook());
+  G.queue.push({ look:G.looks[i], type:G.list[i], pat:base, maxPat:base });
+  renderQueue();
+}
 function spawnCustomer(){
-  const look = G.looks[G.custIdx];
-  const type = G.list[G.custIdx++];
+  const q = G.queue.shift();
+  const look = q.look, type = q.type;
   const cfg = G.cfg;
-  const c = { type, look, maxPat:cfg.pat, pat:cfg.pat, lines:[], items:[], tray:[], stage:'scan', say:'', sayT:0,
+  const c = { type, look, maxPat:q.maxPat, pat:q.pat, lines:[], items:[], tray:[], stage:'scan', say:'', sayT:0,
     reqs:{ member:Math.random()<.5, carrier:Math.random()<.4, pay:Math.random()<.6?'cash':'card' },
     memberDone:false, carrierDone:false, askmember:false, askcarrier:false, collected:false, mood:'happy', leaving:false };
   if(type==='checkout'){
@@ -838,7 +944,7 @@ function leave(mood){
   setTimeout(()=>{ const box=$('#custBox'); box.className='out'; },650);
   setTimeout(()=>{
     if(!G || G.cust!==c) return;
-    G.cust=null; G.spawnT=rand(1.6,3.2); renderQueue();
+    G.cust=null; G.spawnT=rand(0.3,0.7); renderQueue();
     renderCounter(true); renderNav(); updateHud();
     if(view==='coffee') renderCoffee();
     if(view==='micro') renderMicro();
@@ -858,20 +964,22 @@ function angryLeave(){
   mistake('客人等太久，生氣離開了');
   leave('mad');
 }
+function needReceipt(c){ return (c.type==='checkout'||c.type==='coffee') && !c.reqs.carrier; }
 function finishPayment(){
   const c=G.cust; if(!c) return;
-  G.revenue += total(c); sfx.register(); updateHud();
+  if(!c.paidDone){ c.paidDone=true; G.revenue += total(c); sfx.register(); updateHud(); }
+  if(needReceipt(c) && !c.receiptGiven){ c.stage='receipt'; say('發票給我喔。'); toast('發票印出來了，點發票交給客人'); renderCounter(); return; }
   if(c.type==='bill'){ c.stage='stamp'; stampTool=false; say('麻煩幫我蓋章。'); renderCounter(); }
   else if(c.type==='coffee' && !c.coffeeGiven){
     c.orderNo = ++G.orderSeq;
     c.stage='waitCoffee'; c.pat=Math.max(c.pat, c.maxPat*0.7);
-    G.waiters.push(c); G.cust=null; G.spawnT=rand(1,2);
+    G.waiters.push(c); G.cust=null; G.spawnT=rand(0.3,0.6);
     toast('客人在旁邊等咖啡，轉身去做，也可以先幫下一位結帳');
     renderQueue(); renderCounter(true); renderWaiters(); renderNav(); updateHud();
   }
   else if(c.heat && c.heat.state!=='given'){
     c.stage='waitHeat'; c.pat=Math.max(c.pat, c.maxPat*0.6);
-    G.waiters.push(c); G.cust=null; G.spawnT=rand(1,2);
+    G.waiters.push(c); G.cust=null; G.spawnT=rand(0.3,0.6);
     toast('客人在旁邊等'+P[c.heat.pid].name+'，可以先幫下一位結帳');
     renderQueue(); renderCounter(true); renderWaiters(); renderNav(); updateHud();
   }
@@ -955,6 +1063,7 @@ function renderCounterTop(){
   if(c.askmember && !c.memberDone) h+=`<button class="obj phone tapme" data-act="phone" data-k="member"><div class="scr"><span>會員</span><span class="bc"></span></div></button>`;
   if(c.askcarrier && !c.carrierDone) h+=`<button class="obj phone tapme" data-act="phone" data-k="carrier"><div class="scr"><span>載具</span><span class="bc"></span></div></button>`;
   if((c.stage==='cashIn'||c.stage==='drawer') && !c.collected) h+=`<button class="obj money ${c.stage==='drawer'?'tapme':''}" data-act="collect"><div class="mrow">${c.paidList.filter(v=>v>=100).map(moneyOne).join('')}</div><div class="mrow coins">${c.paidList.filter(v=>v<100).map(moneyOne).join('')}</div></button>`;
+  if(c.stage==='receipt') h+=`<button class="obj receipt tapme" data-act="receipt"><b>玫瑰金超商</b><span>電子發票</span><span>證明聯</span><span class="bc"></span><i></i></button>`;
   if(c.stage==='card'||c.stage==='cardWait') h+=`<button class="obj card-obj ${c.stage==='card'?'tapme':''}" data-act="tapcard"><span>${c.stage==='cardWait'?'感應中':'信用卡'}</span></button>`;
   if(c.type==='pickup' && (c.stage==='verify'||c.stage==='fetch')) h+=`<div class="obj idcard"><div class="ph">${custSVG(c.look,'ok')}</div><div class="tx"><span class="t">身分證</span><span>姓名</span><b>${c.idName}</b><span>出生 民國${c.birth}</span></div></div>`;
   el.innerHTML = h ? `<div class="ct-inner">${h}</div>` : '<div class="ct-empty">櫃台</div>';
@@ -980,10 +1089,10 @@ function renderPOS(){
       if(c && !sc && isPk(c)) hint='客人要取貨，請切換到「取貨」';
       else if(sc){
         hint = { scan: bill?'點櫃台上的帳單刷條碼':'點櫃台上的商品刷條碼', coffee:'轉身到咖啡機做咖啡，再交給客人', pay: bill?'這筆只收現金，按「現金」收款':'確認會員、載具，再選付款方式',
-          card:'點櫃台上的信用卡感應', cardWait:'授權中，請稍候', drawer:'收錢並找錢', stamp:'在帳單上蓋章', done:'交易完成' }[sc.stage] || '';
+          card:'點櫃台上的信用卡感應', receipt:'沒有用載具，點櫃台上的發票交給客人', cardWait:'授權中，請稍候', drawer:'收錢並找錢', stamp:'在帳單上蓋章', done:'交易完成' }[sc.stage] || '';
       }
       if(sc && sc.type==='coffee' && !sc.lines.some(l=>l.coffee) && (sc.stage==='scan'||sc.stage==='pay')) hint = (sc.stage==='scan'?'刷完商品，':'')+'按「咖啡」點選客人要的咖啡';
-      screen = `${lines}<div class="tot"><span>合計</span><b>${sc?total(sc):0}</b></div>`+
+      screen = `<div class="lnwrap">${lines}</div><div class="tot"><span>合計</span><b>${sc?total(sc):0}</b></div>`+
         (sc && !bill ? `<div class="flags"><span class="${sc.memberDone?'ok':''}">會員 ${sc.memberDone?'已集點':'未使用'}</span><span class="${sc.carrierDone?'ok':''}">載具 ${sc.carrierDone?'已存入':'未使用'}</span></div>` : '')+
         `<div class="hint">${hint}</div>`;
       const dis = sc ? '' : 'disabled';
@@ -1032,6 +1141,7 @@ function renderPOS(){
   }
   el.classList.toggle('kp', keys.indexOf('k3')>=0);
   el.innerHTML = tabs+`<div class="pos-screen">${screen}</div>`+keys+extra;
+  const lw=el.querySelector('.lnwrap'); if(lw) lw.scrollTop=lw.scrollHeight;
 }
 function renderBillSheet(){
   const el=$('#billSheet'), c=G&&G.cust;
@@ -1081,8 +1191,11 @@ function renderGive(){
 }
 function renderQueue(){
   const el=$('#queue'); if(!G){ el.innerHTML=''; return; }
-  const q=G.looks.slice(G.custIdx, G.custIdx+3);
-  el.innerHTML=q.map((L,i)=>`<div class="q q${i+1}">${custSVG(L, i===0?'happy':'ok')}</div>`).reverse().join('');
+  const q=G.queue.slice(0,3), md=o=>{ const r=o.pat/o.maxPat; return r>0.6?'happy':r>0.3?'ok':'mad'; };
+  const sig=q.map(o=>md(o)+G.looks.indexOf(o.look)).join('|')+'#'+G.queue.length;
+  if(sig!==el.dataset.sig){ el.dataset.sig=sig;
+    el.innerHTML=q.map((o,i)=>`<div class="q q${i+1}" data-i="${i}">${custSVG(o.look, md(o))}<div class="bar qbar"><i></i></div></div>`).reverse().join('')+(G.queue.length>3?`<span class="qmore">還有 ${G.queue.length-3} 位</span>`:''); }
+  el.querySelectorAll('.q').forEach(d=>{ const o=q[+d.dataset.i], b=d.querySelector('.qbar i'); if(!o||!b) return; const r=Math.max(0,o.pat/o.maxPat); b.style.width=(r*100)+'%'; b.className=r>0.6?'':r>0.3?'mid':'low'; });
 }
 function renderCounter(newCust){
   if(newCust) renderQueue();
@@ -1185,14 +1298,16 @@ function renderWare(){
 function updateHud(){
   if(!G) return;
   $('#dayNum').textContent=G.day;
-  $('#custCnt').textContent=G.done+'/'+G.list.length;
+  $('#custCnt').textContent=G.served;
   $('#rev').textContent=G.revenue;
   let hs=''; for(let i=0;i<3;i++) hs+=HEART.replace('<svg', i<G.hearts?'<svg':'<svg class="lost"');
   $('#hearts').innerHTML=hs;
   let sub='';
   if(hand) sub+=`<div class="chip hold"><i></i>手上：${handName(hand)}</div>`;
+  if(G.ext) sub+=`<div class="chip hold" style="background:#ffe3df;border-color:#f0a49a"><i style="background:#e8483c"></i>手上：滅火器</div>`;
   if(G.note) sub+=`<div class="chip hold note"><i></i>便條紙：${G.note.code}　${G.note.name}</div>`;
   $('#subhud').innerHTML=sub;
+  updateClock();
 }
 function setBadge(id,text,red){ const b=$(id); b.textContent=text||''; b.classList.toggle('show',!!text); b.classList.toggle('red',!!red); }
 function renderNav(){
@@ -1207,15 +1322,21 @@ function renderNav(){
   setBadge('#bWare', '', false);
   const pend=pendingHeat().length, mw=G.mw;
   setBadge('#bMicro', mw.state==='done' && view!=='micro' ? '!' : (pend && view!=='micro' ? String(pend) : ''), mw.state==='done');
+  setBadge('#bToilet', view!=='toilet' && G.fatigue>=75 ? '!' : '', G.fatigue>=90);
+  const needExt = fight && fight.state==='fight' && !G.ext;
+  if(fight && fight.state==='fight' && view!=='counter') setBadge('#bCounter','!',true);
+  const es=$('#extSpot'), ca=document.querySelector('.cust-area'); const ctp=$('#counterTop'); if(ca && ca.offsetHeight) es.style.top=(ca.offsetHeight+(ctp?ctp.offsetHeight:76)-68)+'px';
+  es.classList.toggle('empty', !!G.ext); es.classList.toggle('need', !!needExt);
+  const eh=$('#extHeld'); eh.classList.toggle('on', !!(G.ext && view==='counter'));
 }
-const ORDER=['shelf','counter','coffee','micro','ware'];
+const ORDER=['shelf','counter','coffee','micro','ware','toilet'];
 function go(v){
   if(v===view) return;
   const dir = ORDER.indexOf(v) > ORDER.indexOf(view) ? 'inR' : 'inL';
   view=v; selBox = v==='shelf' ? selBox : null;
   document.querySelectorAll('.view').forEach(s=>{ s.classList.remove('on','inR','inL'); });
   const el=$('#v-'+v); el.classList.add('on'); void el.offsetWidth; el.classList.add(dir);
-  if(v==='counter') renderCounter(true); else if(v==='coffee') renderCoffee(); else if(v==='shelf') renderShelf(); else if(v==='micro') renderMicro(); else renderWare();
+  if(v==='counter') renderCounter(true); else if(v==='coffee') renderCoffee(); else if(v==='shelf') renderShelf(); else if(v==='micro') renderMicro(); else if(v==='toilet') renderToilet(); else renderWare();
   renderNav(); sfx.pop();
 }
 function renderAll(){
@@ -1226,10 +1347,16 @@ function renderAll(){
 
 /* ---------------- 操作處理 ---------------- */
 function act(a,d){
-  if(a==='go'){ if(state==='play') go(d.v); return; }
+  if(a==='go'){ if(state!=='play') return; if(G.restLock && d.v!=='toilet'){ toast('太累了，先在廁所休息一下','bad'); return; } go(d.v); return; }
   if(state!=='play') return;
   const c0=G.cust, c=(c0&&!c0.leaving)?c0:null;
   switch(a){
+    case 'ext': {
+      if(G.ext){ toast('滅火器已經在你手上了'); return; }
+      if(!fight){ toast('現在沒有人吵架，滅火器先放著'); return; }
+      G.ext=true; tone(520,.08,'triangle',.1); tone(780,.1,'triangle',.08,.06); updateHud();
+      toast('拿起滅火器了！按住吵架的客人噴','good'); break;
+    }
     case 'mode': posMode=d.m; keyBuf=''; sfx.key(); renderPOS(); break;
     case 'scan': {
       const it=c&&c.items[+d.i]; if(!it||it.scanned) return;
@@ -1332,6 +1459,10 @@ function act(a,d){
       if(sum!==change){ c.tray=[]; say('欸？錢好像找錯了喔。'); mistake('找錯錢了！應該找 '+change+' 元'); renderPOS(); return; }
       finishPayment(); break;
     }
+    case 'receipt': {
+      if(!c||c.stage!=='receipt') return;
+      c.receiptGiven=true; sfx.pop(); toast('發票交給客人了','good'); finishPayment(); break;
+    }
     case 'tapcard': {
       if(!c||c.stage!=='card') return;
       c.stage='cardWait'; c.cardT=1.3; sfx.beep(); renderCounterTop(); renderPOS(); break;
@@ -1383,9 +1514,9 @@ function act(a,d){
         const tw = d.w!==undefined ? G.waiters[+d.w] : null;
         if(tw){
           if(tw.type!=='coffee'){ toast('這位客人沒有點咖啡'); return; }
-          const ok=sameCoffee(hand.coffee, tw.coffee); hand=null;
+          const ok=sameCoffee(hand.coffee, tw.coffee), hand_bad=hand.coffee; hand=null;
           if(ok){ tw.coffeeGiven=true; serveWaiter(tw,true); }
-          else { sfx.nope(); mistake('咖啡做錯了，客人要的是'+coffeeName(tw.coffee)); }
+          else { sfx.nope(); charge(Math.round(coffeePrice(hand_bad)/2)); mistake('咖啡做錯了，客人要的是'+coffeeName(tw.coffee)+'，損耗扣 '+Math.round(coffeePrice(hand_bad)/2)+' 元'); }
           updateHud(); renderCounter(); renderWaiters(); renderCoffee(); break;
         }
         toast('咖啡要交給已經結完帳、在旁邊等的客人'); return;
@@ -1434,8 +1565,8 @@ function act(a,d){
       updateHud(); renderCoffee(); renderNav(); break;
     }
     case 'dump': {
-      if(brew){ brew=null; sfx.pour(); toast('倒掉了'); renderCoffee(); renderNav(); }
-      else if(hand && hand.type==='coffee'){ hand=null; sfx.pour(); toast('把手上的咖啡倒掉了'); updateHud(); renderCoffee(); }
+      if(brew){ const f=brew.flavor; const cost=f?Math.round(coffeePrice({size:brew.size,flavor:f})/2):5; brew=null; sfx.pour(); charge(cost, f?'咖啡倒掉了':'空杯丟掉了'); renderCoffee(); renderNav(); }
+      else if(hand && hand.type==='coffee'){ const cost=Math.round(coffeePrice(hand.coffee)/2); hand=null; sfx.pour(); charge(cost,'把手上的咖啡倒掉了'); updateHud(); renderCoffee(); }
       else toast('沒有東西可以倒');
       break;
     }
@@ -1507,6 +1638,124 @@ document.addEventListener('contextmenu', e=>e.preventDefault());
 document.addEventListener('gesturestart', e=>e.preventDefault());
 document.addEventListener('dblclick', e=>e.preventDefault());
 
+
+/* ---------------- 吵架任務 ---------------- */
+let fight=null, spraying=-1, puffT=0, extNag=0;
+const FIGHT_LINES=['你插隊啦！','是你先撞到我的！','最後一個便當是我的！','你看什麼看！','我先來的！','這是我先拿的！'];
+const CALM_LINES=['好啦，我冷靜一點','咳咳，好冷','對不起，是我太衝了'];
+const FLAME_SVG='<svg viewBox="0 0 60 70"><path d="M30 2 C40 18 54 26 52 46 C50 62 40 68 30 68 C18 68 8 60 8 46 C8 34 16 30 18 18 C24 26 26 30 30 30 C30 20 26 12 30 2Z" fill="#ff6a2c"/><path d="M30 26 C36 36 44 40 42 52 C41 62 36 66 30 66 C23 66 18 60 18 52 C18 44 24 42 26 34 C28 40 30 40 32 40 C32 34 30 30 30 26Z" fill="#ffd84a"/></svg>';
+function makeFightPlan(day,len){ if(day<4) return []; const k=Math.min(3,1+Math.floor((day-4)/9)), out=[];
+  for(let i=0;i<k;i++) out.push(len*(0.15+0.7*(i+Math.random()*0.8)/k)); return out.sort((a,b)=>a-b); }
+function startFight(){
+  fight={ as:[0,1].map(i=>({ look:newLook(), anger:35, calm:false, say:'', sayT:i*0.8 })), state:'walk', t:0 };
+  sfx.door(); renderFight();
+}
+function fsay(a,text,t){ a.say=text; a.sayT=t||2.4; }
+function renderFight(){
+  const z=$('#fightZone'); if(!z) return;
+  if(!fight){ z.className=''; z.innerHTML=''; return; }
+  z.className='on';
+  const walk=fight.state==='walk';
+  z.innerHTML='<div class="fz-bg"></div>'+fight.as.map((a,i)=>`<div class="fighter ${i?'b':'a'} ${a.calm?'calm':'mad'}" data-f="${i}" style="left:${walk?(i?70:-30):(i?27:3)}%">
+    <div class="fs">${custSVG(a.look,a.calm?'ok':'mad')}</div>${walk?'':`<div class="ffl">${FLAME_SVG}</div><div class="fbar"><i></i></div>`}<div class="fsay"></div></div>`).join('');
+  if(walk) requestAnimationFrame(()=>requestAnimationFrame(()=>{ z.querySelectorAll('.fighter').forEach((el,i)=>el.style.left=(i?27:3)+'%'); }));
+  fight.dom=fight.as.map((a,i)=>z.querySelector(`.fighter[data-f="${i}"]`));
+  updateFightDom();
+}
+function updateFightDom(){
+  if(!fight||!fight.dom) return;
+  fight.as.forEach((a,i)=>{ const el=fight.dom[i]; if(!el) return;
+    const s=el.querySelector('.fsay'); s.style.display=a.say&&a.sayT>0?'':'none'; if(s.textContent!==a.say) s.textContent=a.say;
+    const b=el.querySelector('.fbar i'); if(b) b.style.width=Math.max(0,a.anger)+'%';
+    const f=el.querySelector('.ffl'); if(f) f.style.transform=`translateX(-50%) scale(${(0.7+a.anger/100*0.7).toFixed(2)})`;
+  });
+}
+function endFight(){ if(!fight) return; const f=fight; fight=null; sprayStop(); G.ext=false; updateHud(); renderNav();
+  f.as.forEach(a=>fsay(a,'吵到大家了，對不起',2)); fight={ as:f.as, state:'leave', dom:f.dom }; updateFightDom();
+  setTimeout(()=>{ if(fight && fight.state==='leave'){ fight=null; renderFight(); } },1500); }
+function fightUpdate(dt){
+  if(!fight){ if(G.fightAt && G.fightAt.length && G.time>=G.fightAt[0] && G.time<G.dayLen && !G.ending){ G.fightAt.shift(); startFight(); } return; }
+  const f=fight; f.t+=dt;
+  if(f.state==='leave') return;
+  if(f.state==='walk'){
+    if(f.t>1.0){ f.state='fight'; f.as.forEach(a=>fsay(a,pick(FIGHT_LINES))); renderFight();
+      tone(880,.14,'square',.04); tone(660,.14,'square',.04,.16); tone(880,.14,'square',.04,.32); tone(660,.14,'square',.04,.48);
+      toast('櫃台前有客人吵架了！拿櫃台左手邊的滅火器','bad'); extNag=6; renderNav(); }
+    return;
+  }
+  if(f.state==='fight'){
+    const hit = (spraying>=0 && G.ext && view==='counter') ? spraying : -1;
+    f.as.forEach((a,i)=>{ if(a.calm) return;
+      if(hit===i) a.anger-=48*dt; else if(hit>=0) a.anger-=10*dt; else a.anger+=4.2*dt;
+      a.sayT-=dt; if(a.sayT<=0) fsay(a,pick(FIGHT_LINES));
+      if(a.anger<=0){ a.anger=0; a.calm=true; fsay(a,pick(CALM_LINES),3); sfx.ok(); if(spraying===i) sprayStop(); renderFight(); } });
+    if(f.as.some(a=>a.anger>=100)){ f.as.forEach(a=>fsay(a,'哼，不買了！',2)); mistake('客人打起來把東西撞倒了！'); endFight(); return; }
+    if(f.as.every(a=>a.calm)){ f.state='done'; G.score+=80; G.calmed++; sfx.win(); toast('兩位客人都冷靜下來了，滅火器放回原位','good');
+      setTimeout(()=>{ if(fight===f) endFight(); },1300); }
+    if(!G.ext){ extNag-=dt; if(extNag<=0){ extNag=7; if(view==='counter') toast('點櫃台左手邊的滅火器拿起來','bad'); } }
+    if(hit>=0){ puffT-=dt; if(puffT<=0){ puffT=0.05; addPuff(hit); } }
+  } else f.as.forEach(a=>{ if(a.sayT>0) a.sayT-=dt; });
+  updateFightDom();
+}
+let sprayNode=null;
+function addPuff(i){
+  const z=$('#fightZone'), el=fight&&fight.dom&&fight.dom[i]; if(!z||!el) return;
+  const zr=z.getBoundingClientRect(), fr=el.getBoundingClientRect();
+  const p=document.createElement('div'); p.className='puff';
+  p.style.left=(zr.width-40)+'px'; p.style.top=(zr.height-60)+'px'; z.appendChild(p);
+  const tx=fr.left-zr.left+fr.width*(0.3+Math.random()*0.4), ty=fr.top-zr.top+fr.height*(0.15+Math.random()*0.4);
+  requestAnimationFrame(()=>{ p.style.left=tx+'px'; p.style.top=ty+'px'; p.style.transform='scale('+(1.6+Math.random()*1.4)+')'; p.style.opacity='0'; });
+  setTimeout(()=>p.remove(),550);
+}
+function sprayStart(i){ spraying=i; puffT=0; $('#extHeld').classList.add('spray'); if(!soundOn) return; const a=ac(); if(!a||sprayNode) return;
+  const len=a.sampleRate, buf=a.createBuffer(1,len,a.sampleRate), d=buf.getChannelData(0); for(let k=0;k<len;k++) d[k]=Math.random()*2-1;
+  const s=a.createBufferSource(); s.buffer=buf; s.loop=true; const fl=a.createBiquadFilter(); fl.type='highpass'; fl.frequency.value=1800; const g2=a.createGain(); g2.gain.value=0.07;
+  s.connect(fl); fl.connect(g2); g2.connect(a.destination); s.start(); sprayNode=s; }
+function sprayStop(){ spraying=-1; const eh=document.getElementById('extHeld'); if(eh) eh.classList.remove('spray'); if(sprayNode){ try{ sprayNode.stop(); }catch(e){} sprayNode=null; } }
+(function(){
+  const z=document.getElementById('fightZone');
+  z.addEventListener('pointerdown',e=>{
+    const el=e.target.closest('.fighter'); if(!el||!fight||fight.state!=='fight'||state!=='play') return;
+    const i=+el.dataset.f; if(fight.as[i].calm) return;
+    e.preventDefault(); ac();
+    if(!G.ext){ toast('先點櫃台左手邊的滅火器拿起來','bad'); sfx.nope(); return; }
+    try{ el.setPointerCapture(e.pointerId); }catch(_){}
+    sprayStart(i);
+  });
+  const stop=()=>{ if(spraying>=0) sprayStop(); };
+  z.addEventListener('pointerup',stop); z.addEventListener('pointercancel',stop); z.addEventListener('lostpointercapture',stop);
+})();
+
+
+/* ---------------- 上班時間與疲勞 ---------------- */
+function clockText(){ const m=Math.min(17*60, 8*60+Math.floor(G.time/G.dayLen*540)); return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); }
+function updateClock(){
+  if(!G) return; const over=G.time>=G.dayLen;
+  const ct=clockText(); $('#clock').textContent = over ? '加班中' : ct; $('#wallClock').classList.toggle('ot',over);
+  const hh=+ct.slice(0,2), mm=+ct.slice(3);
+  $('#hHand').setAttribute('transform',`rotate(${((hh%12)+mm/60)*30} 30 30)`); $('#mHand').setAttribute('transform',`rotate(${mm*6} 30 30)`);
+  const f=Math.round(G.fatigue); $('#fatNum').textContent=f;
+  $('#fatNeedle').setAttribute('transform',`rotate(${-90+180*Math.min(100,G.fatigue)/100} 50 50)`);
+  $('#fatGauge').classList.toggle('warn', f>=80);
+  const fb=$('#wcBar'); if(fb){ fb.style.width=f+'%'; fb.className=f>=70?'high':f>=45?'mid':''; const t=$('#wcTxt'); if(t) t.textContent = G.restLock ? '累壞了，休息到疲勞降到 30 才能出去' : f<=0 ? '休息好了！可以回去工作了' : '休息中，疲勞慢慢下降'; }
+}
+function updateFatigue(dt){
+  if(view==='toilet'){ G.fatigue=Math.max(0,G.fatigue-24*dt); if(G.restLock && G.fatigue<=30){ G.restLock=false; toast('精神好多了，可以回去工作了','good'); } return; }
+  const full=Math.max(90,150-G.day*2);
+  G.fatigue=Math.min(100,G.fatigue+100/full*dt);
+  if(G.fatigue>=75 && G.fatWarn<1){ G.fatWarn=1; toast('有點累了，找空檔去廁所休息'); }
+  if(G.fatigue>=90 && G.fatWarn<2){ G.fatWarn=2; toast('快累壞了！趕快去廁所休息','bad'); vibrate([60,40,60]); }
+  if(G.fatigue>=100){ G.fatWarn=0; G.restLock=true; sprayStop(); mistake('店員累壞了！被店長叫去廁所休息'); go('toilet'); }
+}
+function renderToilet(){
+  $('#v-toilet').innerHTML=`<svg class="wc" viewBox="0 0 200 170"><rect x="10" y="10" width="180" height="150" rx="14" fill="#d7ecf2"/><rect x="24" y="24" width="152" height="122" rx="10" fill="#f6fbfd"/>
+    <rect x="70" y="36" width="60" height="38" rx="8" fill="#ffffff" stroke="#b9d6e0" stroke-width="3"/><path d="M58 80h84q0 34-30 40v16H88v-16q-30-6-30-40z" fill="#ffffff" stroke="#b9d6e0" stroke-width="3"/>
+    <ellipse cx="100" cy="82" rx="38" ry="7" fill="#e3f1f6"/><circle cx="160" cy="44" r="8" fill="#ffd25a"/><rect x="150" y="96" width="18" height="26" rx="4" fill="#ffffff" stroke="#b9d6e0" stroke-width="2.5"/></svg>
+    <div class="wc-t">廁所・休息區</div><div class="fbar2"><i id="wcBar"></i></div><div class="wc-s" id="wcTxt"></div>
+    <div class="wc-s">待在這裡疲勞會下降，但櫃台的客人還在等，休息夠了就按下方「櫃台」回去</div>`;
+  updateClock();
+}
+
 /* ---------------- 主迴圈 ---------------- */
 let last=performance.now(), uiTick=0;
 function update(dt){
@@ -1518,9 +1767,15 @@ function update(dt){
       if(view==='micro') renderMicro(); else toast(P[mw.job.pid].name+' 微波好了'); renderNav(); }
     else if(view==='micro') updateMwDisp();
   }
+  G.time+=dt;
+  const open = G.time < G.dayLen;
+  if(open && !G.cust && !G.queue.length && G.nextArr-G.time>2) G.nextArr=G.time+rand(0.8,1.6);
+  if(open && G.time>=G.nextArr){ arriveCustomer(); G.nextArr=G.time+G.gap*rand(0.35,1.65); }
+  for(const q of G.queue.slice()){ q.pat-=dt; if(q.pat<=0){ G.queue.splice(G.queue.indexOf(q),1); G.left++; G.done++; mistake('排隊的客人等太久，生氣離開了'); renderQueue(); updateHud(); } }
+  updateFatigue(dt);
   if(!G.cust){
-    if(G.custIdx<G.list.length){ G.spawnT-=dt; if(G.spawnT<=0) spawnCustomer(); }
-    else if(!G.ending && !G.waiters.length){ G.ending=true; setTimeout(()=>{ if(state==='play') endGame(true,'今天的客人都服務完了，下班囉！'); },900); }
+    if(G.queue.length){ G.spawnT-=dt; if(G.spawnT<=0) spawnCustomer(); }
+    else if(!open && !G.ending && !G.waiters.length && !fight){ G.ending=true; setTimeout(()=>{ if(state==='play') endGame(true,'今天的客人都服務完了，下班囉！'); },900); }
   }
   const c=G.cust;
   if(c && !c.leaving){
@@ -1546,11 +1801,12 @@ function update(dt){
     if(brew.prog>=1){ brew.state='ready'; sfx.ding(); if(view==='coffee') renderCoffee(); else toast('咖啡沖好了'); renderNav(); }
     else if(view==='coffee') updateCup();
   }
+  fightUpdate(dt);
   uiTick-=dt;
   if(uiTick<=0){
     uiTick=0.15;
     if(G.cust && !G.cust.leaving && moodOf(G.cust)!==lastMood) renderCustomer();
-    updateBubble(false); renderNav(); if(view==='counter') renderWaiters();
+    updateBubble(false); renderNav(); if(view==='counter'){ renderWaiters(); renderQueue(); } updateClock();
   }
 }
 function loop(now){
@@ -1572,14 +1828,17 @@ function showTitle(){
   });
   overlay.innerHTML=`<div class="ocard"><h1>超商小店員</h1><p class="sub">今天在玫瑰金超商顧櫃台，用下方按鈕轉身到不同的工作區</p>
     <ul class="rules">
-      <li><span class="no">1</span><span><b>結帳</b>：點商品刷條碼，照客人說的用會員集點、手機載具，再選現金或刷卡。付現要輸入收到的金額，收錢再找錢。</span></li>
-      <li><span class="no">2</span><span><b>咖啡</b>：先結帳，客人會到旁邊等。轉身到咖啡機選中杯或大杯，要冰的先加冰塊（不加就是熱的），再按口味、蓋杯蓋，交給等咖啡的客人。做咖啡時可以先幫下一位客人結帳。</span></li>
+      <li><span class="no">1</span><span><b>結帳</b>：點商品刷條碼，照客人說的用會員集點、手機載具，再選現金或刷卡。付現要輸入收到的金額，收錢再找錢。沒有用載具的客人，要把印出來的發票交給客人。</span></li>
+      <li><span class="no">2</span><span><b>咖啡</b>：先結帳，客人會到旁邊等。轉身到咖啡機選中杯或大杯，要冰的先加冰塊（不加就是熱的），再按口味、蓋杯蓋，交給等咖啡的客人。空杯丟掉扣 5 元，做好的咖啡倒掉或做錯扣售價的一半。做咖啡時可以先幫下一位客人結帳。</span></li>
       <li><span class="no">3</span><span><b>代繳帳單</b>：只收現金。付完在兩聯都蓋收訖章，沿虛線撕開，把「存根聯」留下。</span></li>
       <li><span class="no">4</span><span><b>純取貨</b>：切到「取貨」輸入手機末三碼，核對證件姓名。對的話抄下編號去倉庫拿；不對就請客人離開。</span></li>
       <li><span class="no">5</span><span><b>貨到付款</b>：不用看證件，到倉庫拿包裹交給客人後，切回「結帳」只收現金，沒有會員和載具。</span></li>
       <li><span class="no">6</span><span><b>微波</b>：客人要加熱的食物刷完條碼後，到微波爐照包裝指示設定火力和時間。微波時可以先幫下一位客人結帳，好了再拿給在旁邊等的客人。</span></li>
       <li><span class="no">7</span><span><b>補貨</b>：貨架按鈕出現數字代表有商品快沒了，拿推車裡的商品放到同名的格子。</span></li>
       <li><span class="no">8</span><span>做錯、客人等太久、缺貨太久都會扣一顆愛心，3 顆扣完就失敗。做滿 ${DAYS.length} 天可以領薪水和結業證書！</span></li>
+      <li><span class="no">9</span><span><b>吵架</b>：第 4 天起會有客人在櫃台前吵架，點櫃台左手邊的滅火器拿起來，按住吵架的客人噴，把怒火降到 0。</span></li>
+      <li><span class="no">10</span><span><b>上班時間</b>：每天 08:00 到 17:00，客人會依當天的主題陸續上門。排隊的客人也會等得不耐煩，太久會生氣離開。</span></li>
+      <li><span class="no">11</span><span><b>疲勞</b>：上班時疲勞會慢慢上升，記得找空檔到「廁所」休息。疲勞滿了會累壞，扣一顆愛心，還要被叫去休息。</span></li>
     </ul>
     ${save.graduated?'<button class="btn" id="cert">領取薪水與證書</button>':''}
     <p class="sub" style="margin-top:12px">選擇關卡（共 ${DAYS.length} 天，過關後解鎖下一天）</p>
@@ -1620,14 +1879,14 @@ function showCertificate(){
 function startDay(day){
   newGame(day);
   const cfg=DAYS[day-1], best=save.best[day];
-  const cnt={}; G.list.forEach(t=>cnt[t]=(cnt[t]||0)+1);
   const prev=day>1?DAYS[day-2].types:[], fresh=cfg.types.filter(t=>!prev.includes(t));
   const NEWTIP={ bill:'新工作：代繳帳單只收現金，付完要蓋章、撕下存根聯。', pickup:'新工作：純取貨要切到「取貨」，核對證件姓名再去倉庫拿。', cod:'新工作：貨到付款不用看證件，交出包裹後切回「結帳」只收現金。' };
   const heatNew = cfg.heat && day>1 && !DAYS[day-2].heat;
-  overlay.innerHTML=`<div class="ocard"><h2>第 ${day} 天・${cfg.name}</h2><p class="sub">今天有 ${G.list.length} 位客人在排隊，客人的耐心 ${cfg.pat} 秒</p>
-    <div class="tasks">${['checkout','coffee','bill','pickup','cod'].filter(t=>cnt[t]).map(t=>`<span>${TYPE_NAME[t]} ${cnt[t]}</span>`).join('')}${cfg.heat?'<span>微波</span>':''}<span>補貨</span></div>
+  overlay.innerHTML=`<div class="ocard"><h2>第 ${day} 天・${cfg.name}</h2><p class="sub">營業時間 08:00 - 17:00，客人會隨時上門，人數不固定。客人的耐心 ${cfg.pat+15} 秒（排隊時也會減少）</p>
+    ${Object.keys(cfg.boost).length?`<p class="sub" style="color:var(--orange-d)">今日主題：${Object.keys(cfg.boost).map(t=>TYPE_NAME[t]).join('、')}的客人特別多</p>`:''}
+    <div class="tasks">${cfg.types.map(t=>`<span>${TYPE_NAME[t]}${cfg.boost[t]?'（多）':''}</span>`).join('')}${cfg.heat?'<span>微波</span>':''}${G.fightAt.length?'<span>吵架 '+G.fightAt.length+' 次</span>':''}<span>補貨</span></div>
     ${day>1?fresh.map(t=>`<p class="sub" style="color:var(--orange-d)">${NEWTIP[t]}</p>`).join(''):''}
-    ${day===4?'<p class="sub" style="color:var(--green-d)">見習結束！從今天起所有工作都會出現，客人也會越來越多。</p>':''}
+    ${day===4?'<p class="sub" style="color:var(--green-d)">見習結束！從今天起所有工作都會出現，客人也會越來越多。</p><p class="sub" style="color:var(--orange-d)">新工作：有客人在櫃台前吵架時，點櫃台左手邊的滅火器拿起來，按住吵架的客人噴，把怒火降到 0。</p>':''}
     ${heatNew?'<p class="sub" style="color:var(--orange-d)">新工作：有客人的食物要微波，到微波爐照包裝指示設定火力和時間。</p>':''}
     ${best?`<p class="sub">最佳紀錄 ${best.score} 分</p>${starsHtml(best.stars)}`:''}
     <button class="btn" id="go">開始上班</button><button class="btn alt" id="back">回主選單</button></div>`;
@@ -1637,6 +1896,7 @@ function startDay(day){
 }
 function pauseGame(){
   if(state!=='play') return;
+  sprayStop();
   state='pause';
   overlay.innerHTML=`<div class="ocard"><h2>休息一下</h2><p class="sub">喝口水再回來顧店</p>
     <button class="btn" id="resume">繼續上班</button><button class="btn alt" id="snd">音效：${soundOn?'開':'關'}</button><button class="btn alt" id="toTitle">回主選單</button></div>`;
@@ -1664,7 +1924,7 @@ function endGame(win,reason){
     ${win?starsHtml(stars,true):''}
     <div class="result-grid">
       <div><span>服務客人</span>${g.served}</div><div><span>生氣離開</span>${g.left}</div>
-      <div><span>出錯次數</span>${g.mistakes}</div><div><span>營業額</span>${g.revenue}</div>
+      <div><span>出錯次數</span>${g.mistakes}</div><div><span>營業額</span>${g.revenue}${g.waste?'（損耗 -'+g.waste+'）':''}</div>
       <div><span>店長評價</span>${Math.max(0,g.hearts)} / 3</div><div><span>分數</span>${score}${isBest?' 新紀錄':''}</div>
     </div>
     ${hasNext?'<button class="btn" id="next">前往下一天</button>':''}
@@ -1680,6 +1940,7 @@ $('#btnPause').addEventListener('click',()=>{ ac(); if(state==='play') pauseGame
 document.addEventListener('visibilitychange',()=>{ if(document.hidden && state==='play') pauseGame(); });
 
 /* ---------------- 啟動 ---------------- */
+if(location.hash==='#debug') window.__dbg={ act:(a,d)=>act(a,d||{}), G:()=>G, fight:()=>fight, startFight:()=>startFight() };
 newGame(1);
 showTitle();
 requestAnimationFrame(loop);
