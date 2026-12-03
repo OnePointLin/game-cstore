@@ -514,6 +514,18 @@
   @media (max-height:720px){ .counter-top{flex-basis:84px !important;} }
   .lnwrap{flex:1 1 auto;min-height:14px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;}
   .lnwrap + .tot{margin-top:2px;}
+  .daybtn em.rec{font-style:normal;font-size:11px;color:var(--orange-d);background:#fff1df;border-radius:7px;padding:0 6px;margin-top:2px;white-space:nowrap;}
+  .daybtn em.rec.none{color:#bba;background:transparent;}
+  .scorebox{position:relative;background:#fff6ea;border:3px solid var(--line);border-radius:16px;padding:10px 14px 8px;margin:4px 0 6px;}
+  .scorebox.nb{background:#fff8d6;border-color:#ffc94a;box-shadow:0 0 0 4px rgba(255,201,74,.25);}
+  .sc-row{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--soft);}
+  .sc-row b{font-weight:normal;font-size:30px;color:var(--green-d);}
+  .sc-row.best b{font-size:20px;color:var(--orange-d);}
+  .sc-old{font-size:12.5px;color:var(--soft);text-align:right;}
+  .newrec{position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-4deg);background:#ff6b5b;color:#fff;border:3px solid #fff;border-radius:999px;
+    padding:2px 14px;font-size:16px;letter-spacing:2px;box-shadow:0 3px 0 #d9483a;animation:recpop .5s ease,recglow 1.2s ease-in-out .5s infinite;}
+  @keyframes recpop{0%{transform:translateX(-50%) scale(0) rotate(-20deg);}70%{transform:translateX(-50%) scale(1.25) rotate(-2deg);}100%{transform:translateX(-50%) scale(1) rotate(-4deg);}}
+  @keyframes recglow{0%,100%{box-shadow:0 3px 0 #d9483a,0 0 0 0 rgba(255,107,91,.5);}50%{box-shadow:0 3px 0 #d9483a,0 0 0 10px rgba(255,107,91,0);}}
 </style>
 </head>
 <body>
@@ -1824,7 +1836,7 @@ function showTitle(){
   let days='';
   DAYS.forEach((d,i)=>{
     const n=i+1, locked=n>save.unlocked, best=save.best[n];
-    days+=`<button class="daybtn ${n===save.unlocked?'cur':''}" data-day="${n}" ${locked?'disabled':''}><b>第 ${n} 天</b>${starsHtml(best?best.stars:0)}</button>`;
+    days+=`<button class="daybtn ${n===save.unlocked?'cur':''}" data-day="${n}" ${locked?'disabled':''}><b>第 ${n} 天</b>${starsHtml(best?best.stars:0)}<em class="rec ${best?'':'none'}">${best?'最高 '+best.score:(locked?'未解鎖':'尚無紀錄')}</em></button>`;
   });
   overlay.innerHTML=`<div class="ocard"><h1>超商小店員</h1><p class="sub">今天在玫瑰金超商顧櫃台，用下方按鈕轉身到不同的工作區</p>
     <ul class="rules">
@@ -1912,20 +1924,28 @@ function resumeGame(){ overlay.classList.add('hidden'); state='play'; last=perfo
 function endGame(win,reason){
   state='over';
   const g=G, score=Math.max(0,g.score), stars=win?Math.max(1,g.hearts):0;
-  const prev=save.best[g.day], isBest=!prev||score>prev.score;
+  const prev=save.best[g.day], prevScore=prev?prev.score:null, isBest=!prev||score>prev.score;
   if(isBest) save.best[g.day]={ score, stars:Math.max(stars,prev?prev.stars:0) };
   else if(stars>prev.stars) prev.stars=stars;
   if(win) save.unlocked=Math.max(save.unlocked,Math.min(DAYS.length,g.day+1));
   const graduate = win && g.day===DAYS.length; if(graduate) save.graduated=true;
   persist();
   win?sfx.win():sfx.lose(); vibrate(win?[40,40,40,40,120]:200);
+  if(isBest && score>0) setTimeout(()=>{ [1318,1568,2093].forEach((f,i)=>tone(f,.16,'triangle',.09,i*.09)); },700);
   const hasNext=win && g.day<DAYS.length;
   overlay.innerHTML=`<div class="ocard"><h2 style="color:${win?'#378a67':'#e86a5c'}">${win?'下班囉！':'今天失敗了'}</h2><p class="reason">${reason}</p>
     ${win?starsHtml(stars,true):''}
     <div class="result-grid">
-      <div><span>服務客人</span>${g.served}</div><div><span>生氣離開</span>${g.left}</div>
+      <div><span>服務客人</span>${g.served}</div>
       <div><span>出錯次數</span>${g.mistakes}</div><div><span>營業額</span>${g.revenue}${g.waste?'（損耗 -'+g.waste+'）':''}</div>
-      <div><span>店長評價</span>${Math.max(0,g.hearts)} / 3</div><div><span>分數</span>${score}${isBest?' 新紀錄':''}</div>
+      <div><span>店長評價</span>${Math.max(0,g.hearts)} / 3</div><div><span>生氣離開</span>${g.left}</div>
+    </div>
+    <div class="scorebox ${isBest?'nb':''}">
+      ${isBest?'<div class="newrec">創新高！</div>':''}
+      <div class="sc-row"><span>本次得分</span><b>${score}</b></div>
+      <div class="sc-row best"><span>第 ${g.day} 天最高紀錄</span><b>${Math.max(score,prevScore||0)}</b></div>
+      ${isBest&&prevScore!==null?`<div class="sc-old">打破原本的 ${prevScore} 分</div>`:''}
+      ${!isBest?`<div class="sc-old">${prevScore===score?'追平最高紀錄':'差 '+(prevScore-score)+' 分就追平紀錄'}</div>`:''}
     </div>
     ${hasNext?'<button class="btn" id="next">前往下一天</button>':''}
     ${graduate?'<button class="btn" id="cert">領取薪水與證書</button>':''}
@@ -1940,7 +1960,7 @@ $('#btnPause').addEventListener('click',()=>{ ac(); if(state==='play') pauseGame
 document.addEventListener('visibilitychange',()=>{ if(document.hidden && state==='play') pauseGame(); });
 
 /* ---------------- 啟動 ---------------- */
-if(location.hash==='#debug') window.__dbg={ act:(a,d)=>act(a,d||{}), G:()=>G, fight:()=>fight, startFight:()=>startFight() };
+if(location.hash==='#debug') window.__dbg={ end:(w)=>endGame(w,'測試'), act:(a,d)=>act(a,d||{}), G:()=>G, fight:()=>fight, startFight:()=>startFight() };
 newGame(1);
 showTitle();
 requestAnimationFrame(loop);
